@@ -1,0 +1,11 @@
+const R = String.raw;
+const at = o => (o.id ? ` id="${o.id}"` : '') + (o.c ? ` class="${o.c}"` : '') + (o.st ? ` style="${o.st}"` : '') + (o.tf ? ` transform="${o.tf}"` : '');
+const T = (x, y, s, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.a || 'middle'}"${at(o)}>${s}</text>`;
+const LN = (x1, y1, x2, y2, o = {}) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"${at(o)}${o.m ? ` marker-end="url(#${o.m})"` : ''}/>`;
+const PATH = (d, o = {}) => `<path d="${d}"${at(Object.assign({ c: 'ln' }, o))}${o.m ? ` marker-end="url(#${o.m})"` : ''}/>`;
+const CIR = (x, y, r, o = {}) => `<circle cx="${x}" cy="${y}" r="${r}"${at(o)}/>`;
+const RECT = (x, y, w, h, o = {}) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.rx == null ? 6 : o.rx}"${at(o)}/>`;
+const G = (id, inner, c) => `<g${id ? ` id="${id}"` : ''}${c ? ` class="${c}"` : ''}>${inner}</g>`;
+const EDGE = (id, a, b, r, o = {}) => { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy);
+  return LN((a[0] + dx * r / L).toFixed(1), (a[1] + dy * r / L).toFixed(1), (b[0] - dx * (r + 3) / L).toFixed(1), (b[1] - dy * (r + 3) / L).toFixed(1), Object.assign({ id, m: 'arr' }, o)); };
+const PT = (a, b, f) => [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
